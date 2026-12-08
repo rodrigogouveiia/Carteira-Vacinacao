@@ -2,7 +2,7 @@
 
 Aplicativo web para reunir em um só lugar as vacinas de toda a vida e compará-las com o Calendário Nacional de Vacinação 2026 (Ministério da Saúde).
 
-Acesse: https://rodrigogouveiia.github.io/carteira-vacinacao/
+Acesse: https://rodrigogouveiia.github.io/Carteira-Vacinacao/
 
 ## Recursos
 - Perfil e registro de doses (vacina, dose, data, fabricante, lote, unidade e profissional)
