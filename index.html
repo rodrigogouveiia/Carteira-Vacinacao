@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Minha carteira de vacinação</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7f82">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f2f7f7;--card:#fff;--ink:#12263a;--mute:#5b6f80;--line:#d6e2e4;--ac:#0b7f82;--acs:#d9f0ef;--ok:#1b7f4d;--oks:#dff3e7;--pe:#b3304a;--pes:#fbe3e8;--pr:#8a5a00;--prs:#fdeec6;--fu:#4c6072;--fus:#e6edf1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a24;--card:#16263340;--ink:#e6f0f3;--mute:#9db1bf;--line:#26394a;--ac:#4cc3c5;--acs:#12393b;--ok:#6fd49b;--oks:#143726;--pe:#ff8fa5;--pes:#44202a;--pr:#f3c45c;--prs:#40330f;--fu:#a9bccb;--fus:#1d2f3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a24;--card:#162633;--ink:#e6f0f3;--mute:#9db1bf;--line:#26394a;--ac:#4cc3c5;--acs:#12393b;--ok:#6fd49b;--oks:#143726;--pe:#ff8fa5;--pes:#44202a;--pr:#f3c45c;--prs:#40330f;--fu:#a9bccb;--fus:#1d2f3d;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#162633}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Figtree","Segoe UI",system-ui,sans-serif;padding-bottom:84px}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:4px 0 2px;letter-spacing:-.01em}h2{font-size:1.1rem;margin:20px 0 8px}
+p{margin:4px 0}.mute{color:var(--mute);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.bar{height:10px;background:var(--fus);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.sug{border-color:var(--ac);background:var(--acs)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+:root[data-theme="dark"] button.p{color:#06222a}
+button.d{color:var(--pe)}button:disabled{opacity:.6}
+.pill{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;font-weight:600}
+.ok{background:var(--oks);color:var(--ok)}.pend{background:var(--pes);color:var(--pe)}.prox{background:var(--prs);color:var(--pr)}.fut{background:var(--fus);color:var(--fu)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{padding:5px 11px;border-radius:99px;font-size:.88rem}.chips button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.att{display:inline-flex;align-items:center;gap:6px;margin:6px 6px 0 0;padding:4px 9px;border-radius:8px;background:var(--fus);font-size:.82rem}
+.att img{width:34px;height:34px;object-fit:cover;border-radius:6px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:13px 4px;font-size:.88rem;color:var(--mute)}nav button.on{color:var(--ac);font-weight:700;box-shadow:inset 0 3px var(--ac)}
+.fab{position:fixed;right:16px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:4;border-radius:99px;padding:13px 20px;box-shadow:0 4px 14px #0003}
+.ov{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;z-index:30;max-width:90%}
+.rep table{width:100%;border-collapse:collapse;font-size:.85rem}.rep th,.rep td{text-align:left;padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.hero{display:flex;gap:12px;align-items:center;border:2px dashed var(--line);border-radius:16px;padding:14px;margin:6px 0 10px;background:var(--card)}
+.hero .seal{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:800;border:4px double currentColor;transform:rotate(-8deg)}
+.hero.good{color:var(--ok);background:var(--oks);border-color:var(--ok)}.hero.warn{color:var(--pe);background:var(--pes);border-color:var(--pe)}.hero b{font-size:1.1rem}.hero span:not(.seal){color:var(--ink)}
+.grp{margin:22px 0 4px;font-size:1rem;color:var(--ac)}
+summary{cursor:pointer;color:var(--ac);font-weight:600;padding:6px 0}
+@media print{nav,.chips,.fab,h1{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:0;background:#fff}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={bcg:'BCG',hepb:'Hepatite B',penta:'Pentavalente (DTP+Hib+HepB)',vip:'Poliomielite inativada (VIP)',vop:'Poliomielite oral (VOP)',pneumo:'Pneumocócica conjugada (10V/20V)',rota:'Rotavírus humano',menc:'Meningocócica C',menacwy:'Meningocócica ACWY',fa:'Febre amarela',tv:'Tríplice viral (SCR)',tetra:'Tetra viral (SCRV)',dtp:'DTP',hepa:'Hepatite A',var:'Varicela',hpv:'HPV',dengue:'Dengue',dt:'dT (dupla adulto)',flu:'Influenza (gripe)',covid:'COVID-19'};
+// Calendário Nacional de Vacinação (PNI/MS) — resumo; m = idade recomendada em meses
+const CAL=[['bcg','Dose única',0],['hepb','Ao nascer',0],['penta','1ª dose',2],['vip','1ª dose',2],['pneumo','1ª dose',2],['rota','1ª dose',2],['menc','1ª dose',3],['penta','2ª dose',4],['vip','2ª dose',4],['pneumo','2ª dose',4],['rota','2ª dose',4],['menc','2ª dose',5],['penta','3ª dose',6],['vip','3ª dose',6],['fa','1ª dose',9],['tv','1ª dose',12],['pneumo','Reforço',12],['menacwy','Dose aos 12 meses',12],['tv','2ª dose',15],['var','1ª dose',15],['dtp','1º reforço',15],['vip','1º reforço',15],['hepa','Dose única',15],['flu','1ª dose',6],['covid','1ª dose',6],['covid','2ª dose',7],['covid','3ª dose',9],['fa','Reforço',48],['dtp','2º reforço',48],['vip','2º reforço',48],['var','2ª dose',48],['hpv','Dose única',108],['dengue','1ª dose',120],['dengue','2ª dose',123],['menacwy','Dose aos 11 anos',132],['dt','Reforço (a cada 10 anos)',168,10]].map(([k,d,m,rep])=>({k,d,m,rep})).sort((a,b)=>a.m-b.m);
+const FAB=['Bio-Manguinhos/Fiocruz','Instituto Butantan','GSK','Sanofi Pasteur','MSD','Pfizer','Serum Institute of India','Takeda','Moderna','AstraZeneca/Fiocruz','Sinovac/Butantan','Outro'];
+const UFS='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+let S={perfil:{nome:'',ano:'',nasc:'',cidade:'',uf:'',gen:''},regs:[]};
+try{const r=localStorage.getItem('cv1');if(r)S=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem('cv1',JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador.')}};
+const getAtt=id=>{try{return JSON.parse(localStorage.getItem('cva_'+id)||'[]')}catch(e){return[]}};
+let tab='cart',flt={q:'',v:'',a:'',x:false},cf='all',P=[],delId=null;
+const fmt=d=>d?d.split('-').reverse().join('/'):'';
+const vname=r=>r.vac==='outra'?(r.vacO||'Outra vacina'):(CAT[r.vac]||r.vac);
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+function birth(){const p=S.perfil;return p.nasc?new Date(p.nasc+'T12:00:00'):p.ano?new Date(+p.ano,6,1):null}
+function ageM(){const b=birth();if(!b)return null;const n=new Date();return (n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0)}
+function lbl(m){if(m===0)return'Ao nascer';if(m<24)return m+' meses';const a=Math.floor(m/12),r=m%12;return a+' anos'+(r?' e '+r+' m':'')}
+function calc(){const a=ageM();return CAL.map(it=>{const rs=S.regs.filter(r=>(r.vac===it.k&&r.dose===it.d)||(r.vac==='tetra'&&((it.k==='tv'&&it.d==='2ª dose')||(it.k==='var'&&it.d==='1ª dose')))||(r.vac==='menc'&&r.dose==='Reforço'&&it.k==='menacwy'&&it.d==='Dose aos 12 meses')||(r.vac==='vop'&&it.k==='vip'&&/reforço/.test(it.d)&&r.dose===it.d));let st;
+ if(it.rep){const l=rs.map(r=>r.data).sort().pop();if(l){const d=new Date(l);d.setFullYear(d.getFullYear()+it.rep);st=d>new Date()?'ok':'pend'}}else if(rs.length)st='ok';
+ if(!st)st=a==null?'fut':a>=it.m?'pend':it.m-a<=3?'prox':'fut';
+ let due='';if(S.perfil.nasc&&st!=='ok'){const b=birth();b.setMonth(b.getMonth()+it.m);due=b.toISOString().slice(0,10)}
+ return{...it,st,due}})}
+const SL={ok:'✓ Registrada',pend:'! Sem registro',prox:'◔ Próxima',fut:'○ Futura'};
+function render(){
+ $('#nav').innerHTML=[['cart','Carteira'],['cal','Calendário'],['rel','Relatório'],['per','Perfil']].map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('');
+ const h={cart:vCart,cal:vCal,rel:vRel,per:vPer}[tab]();$('#app').innerHTML=h+(tab==='cart'?'<button class="p fab" data-act="new">+ Registrar vacina</button>':'');if(tab==='cart')list()}
+const G=m=>m<12?'Recém-nascido e 1º ano':m<60?'1 a 4 anos':m<216?'Crianças e adolescentes':'Adultos';
+function hero(c){if(ageM()==null)return'<div class="hero"><div><b>Complete seu perfil</b><br><span>Informe o ano de nascimento para ver se seu esquema está em dia.</span></div></div>';const pe=c.filter(x=>x.st==='pend'),nx=c.filter(x=>x.st==='prox').sort((a,b)=>a.m-b.m)[0],ok=!pe.length;return `<div class="hero ${ok?'good':'warn'}"><span class="seal">${ok?'✓':'!'}</span><div><b>${ok?'Sem pendências no calendário':pe.length+' dose(s) sem registro'}</b><br><span>${nx?'Próxima: '+esc(CAT[nx.k]+' – '+nx.d)+(nx.due?' ('+fmt(nx.due)+')':''):'Nenhuma dose prevista nos próximos 3 meses.'}</span></div></div>`}
+function vCart(){const calc_=calc(),ok=calc_.filter(c=>c.st==='ok').length,tot=calc_.filter(c=>c.st==='ok'||c.st==='pend').length;
+ const anos=[...new Set(S.regs.map(r=>r.data.slice(0,4)))].sort().reverse();
+ return `${hero(calc_)}<h1>${S.perfil.nome?esc(S.perfil.nome.split(' ')[0])+', sua':'Sua'} carteira</h1><p class="mute">${S.regs.length} registro(s) reunidos em um só lugar.</p>
+ <div class="card"><b>${ok} de ${tot||0}</b> doses do calendário já exigíveis estão registradas<div class="bar"><i style="width:${tot?Math.round(ok/tot*100):0}%"></i></div><span class="mute">${ageM()==null?'Preencha o perfil para comparar com o calendário.':'Doses "sem registro" podem ter sido tomadas sem comprovante: procure o papel ou a unidade de saúde.'}</span></div>
+ <div class="card"><input id="fq" placeholder="Buscar por vacina, lote, unidade…" value="${esc(flt.q)}"><div class="row" style="margin-top:8px"><select id="fv"><option value="">Todas as vacinas</option>${Object.entries(CAT).map(([k,n])=>`<option value="${k}" ${flt.v===k?'selected':''}>${esc(n)}</option>`).join('')}</select><select id="fa"><option value="">Todos os anos</option>${anos.map(a=>`<option ${flt.a===a?'selected':''}>${a}</option>`).join('')}</select></div><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fx" style="width:auto" ${flt.x?'checked':''}>Somente com anexo</label></div><div id="lista"></div>`}
+function list(){let rs=[...S.regs].sort((a,b)=>b.data.localeCompare(a.data));const q=flt.q.toLowerCase();
+ rs=rs.filter(r=>(!flt.v||r.vac===flt.v)&&(!flt.a||r.data.startsWith(flt.a))&&(!flt.x||getAtt(r.id).length)&&(!q||[vname(r),r.dose,r.lote,r.fab,r.uni,r.prof].join(' ').toLowerCase().includes(q)));
+ $('#lista').innerHTML=rs.length?rs.map(r=>{const at=getAtt(r.id);return `<div class="card"><div class="top"><div><b>${esc(vname(r))}</b><br><span class="mute">${esc(r.dose)} · ${fmt(r.data)}</span></div><div><button data-act="edit" data-id="${r.id}">Editar</button> <button class="d" data-act="del" data-id="${r.id}">${delId===r.id?'Confirmar':'Excluir'}</button></div></div>
+ <p class="mute">${[r.fab&&'Fabricante: '+esc(r.fab),r.lote&&'Lote: '+esc(r.lote),r.uni&&'Unidade: '+esc(r.uni),r.prof&&'Profissional: '+esc(r.prof)+(r.reg?' ('+esc(r.reg)+')':'')].filter(Boolean).join('<br>')}</p>
+ ${at.map((x,i)=>`<button class="att" data-act="open" data-id="${r.id}" data-i="${i}">${x.t.startsWith('image/')?`<img src="${x.d}" alt="">`:'PDF'} ${esc(x.n.slice(0,22))}</button>`).join('')}</div>`}).join(''):`<div class="card mute">${S.regs.length?'Nenhum registro com esses filtros.':'Nenhuma vacina registrada ainda. Toque em "Registrar vacina" para começar pela sua caderneta, fotos ou PDFs.'}</div>`}
+function vCal(){const c=calc(),m={all:'Todas',ok:'Registradas',pend:'Sem registro',prox:'Próximas',fut:'Futuras'};const v=c.filter(x=>cf==='all'||x.st===cf);
+ return `<h1>Calendário nacional</h1><p class="mute">Seu esquema registrado comparado ao calendário do PNI (Ministério da Saúde).</p><div class="chips">${Object.entries(m).map(([k,n])=>`<button data-cf="${k}" class="${cf===k?'on':''}">${n}</button>`).join('')}</div>
+ ${ageM()==null?'<div class="card">Informe o ano de nascimento no Perfil para ver o que está em dia.</div>':''}
+ ${v.map((x,i)=>(i&&G(v[i-1].m)===G(x.m)?'':`<h2 class="grp">${G(x.m)}</h2>`)+`<div class="card"><div class="top"><div><b>${esc(CAT[x.k])}</b> · ${esc(x.d)}<br><span class="mute">Recomendada: ${lbl(x.m)}${x.due?' (por volta de '+fmt(x.due)+')':''}</span></div><span class="pill ${x.st}">${SL[x.st]}</span></div>${x.st==='pend'||x.st==='prox'?`<button style="margin-top:8px" data-act="reg" data-k="${x.k}" data-d="${esc(x.d)}">Registrar esta dose</button>`:''}</div>`).join('')||'<div class="card mute">Nada nesta categoria.</div>'}
+ <p class="mute">Baseado no Calendário Nacional de Vacinação 2026 (Ministério da Saúde, conferido em dez/2026). Esquemas por histórico vacinal, grupos especiais, gestantes e doses anuais de campanha não estão incluídos. Confirme na sua unidade de saúde.</p>`}
+function repBody(){const p=S.perfil,c=calc(),regs=[...S.regs].sort((a,b)=>a.data.localeCompare(b.data));const pe=c.filter(x=>x.st==='pend'),pr=c.filter(x=>x.st==='prox');
+ return `<h2 style="margin-top:0">Relatório de vacinação</h2><p><b>${esc(p.nome||'(sem nome)')}</b> · nascimento: ${esc(p.nasc?fmt(p.nasc):p.ano||'-')} · ${esc([p.cidade,p.uf].filter(Boolean).join('/')||'-')} · gênero: ${esc(p.gen||'-')}</p><p class="mute">Gerado em ${new Date().toLocaleDateString('pt-BR')}. Registros: ${regs.length} · Doses do calendário registradas: ${c.filter(x=>x.st==='ok').length} · Sem registro: ${pe.length} · Próximas: ${pr.length}</p>
+ <h3>Vacinas registradas</h3><div class="scroll"><table><tr><th>Data</th><th>Vacina</th><th>Dose</th><th>Fabricante</th><th>Lote</th><th>Unidade</th><th>Profissional</th></tr>${regs.map(r=>`<tr><td>${fmt(r.data)}</td><td>${esc(vname(r))}</td><td>${esc(r.dose)}</td><td>${esc(r.fab)}</td><td>${esc(r.lote)}</td><td>${esc(r.uni)}</td><td>${esc(r.prof)} ${esc(r.reg)}</td></tr>`).join('')||'<tr><td colspan="7">Nenhum registro.</td></tr>'}</table></div>
+ <h3>Próximas doses</h3><p>${pr.map(x=>esc(CAT[x.k]+' – '+x.d)+(x.due?' ('+fmt(x.due)+')':'')).join('; ')||'Nenhuma nos próximos 3 meses.'}</p>
+ <h3>Sem registro no calendário</h3><p>${pe.map(x=>esc(CAT[x.k]+' – '+x.d)).join('; ')||'Nenhuma.'}</p><p class="mute">Doses sem registro podem ter sido aplicadas sem comprovante. Este relatório não substitui a caderneta oficial nem orientação de profissional de saúde.</p>`}
+function vRel(){return `<h1>Relatório</h1><div class="chips"><button class="p" data-act="exhtml">Baixar relatório (.html)</button><button data-act="excsv">Baixar planilha (.csv)</button><button data-act="exjson">Backup (.json)</button><button data-act="print">Imprimir / PDF</button></div><div class="card rep">${repBody()}</div>`}
+function vPer(){const p=S.perfil,f=(k,l,t='text',x='')=>`<label>${l}</label><input data-p="${k}" type="${t}" value="${esc(p[k])}" ${x}>`;
+ return `<h1>Perfil</h1><p class="mute">Os dados ficam só neste navegador. Nada é enviado a nenhum servidor.</p><div class="card">${f('nome','Nome completo')}<div class="row"><div>${f('ano','Ano de nascimento','number','min="1900" max="2100"')}</div><div>${f('nasc','Data completa (opcional)','date')}</div></div><p class="mute">A data completa deixa o calendário mais preciso.</p><div class="row"><div>${f('cidade','Cidade')}</div><div><label>UF</label><select data-p="uf"><option value=""></option>${UFS.map(u=>`<option ${p.uf===u?'selected':''}>${u}</option>`).join('')}</select></div></div><label>Gênero</label><select data-p="gen"><option value=""></option>${['Feminino','Masculino','Outro','Prefiro não informar'].map(g=>`<option ${p.gen===g?'selected':''}>${g}</option>`).join('')}</select></div><button class="d" data-act="wipe">Apagar todos os dados</button>`}
+// ---------- formulário
+const dosesFor=k=>{const d=CAL.filter(c=>c.k===k).map(c=>c.d);return[...new Set([...d,...(k==='flu'||k==='covid'?['Dose anual']:[]),...(d.length?[]:['Dose única','1ª dose','2ª dose','Reforço','Dose anual'])]),'Outra dose']};
+function form(r={}){P=[];const old=getAtt(r.id);old.forEach(x=>P.push({...x}));
+ const o=document.createElement('div');o.className='ov';o.id='ov';o.dataset.id=r.id||'';
+ o.innerHTML=`<div class="sheet"><div class="top"><h1>${r.id?'Editar':'Registrar'} vacina</h1><button data-act="close">Fechar</button></div>
+ <div class="card" id="aicard"><b>Sugerir campos pelo texto</b><p class="mute">Cole ou digite o que está na caderneta. O app reconhece vacina, dose, data, lote, fabricante, unidade e registro e preenche só os campos vazios. Tudo roda no seu aparelho; confira antes de salvar.</p><textarea id="f_txt" rows="2" placeholder="Ex.: Penta 2ª dose 14/03/2012, UBS Vila Nova, lote AB1234, Enf. Maria Souza COREN-SP 123456"></textarea><button class="p" id="ia" data-act="ia" style="margin-top:8px">Sugerir campos</button> <span id="iamsg" class="mute"></span></div>
+ <label>Vacina</label><select id="f_vac"><option value="">Selecione…</option>${Object.entries(CAT).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}<option value="outra">Outra (informar)</option></select><input id="f_vacO" placeholder="Nome da vacina" style="display:none;margin-top:6px">
+ <div class="row"><div><label>Dose</label><select id="f_dose"></select></div><div><label>Data de aplicação</label><input id="f_data" type="date" max="${new Date().toISOString().slice(0,10)}"></div></div>
+ <details id="det" style="margin-top:10px"><summary>Mais detalhes (fabricante, lote, unidade, profissional)</summary><div class="row"><div><label>Fabricante</label><input id="f_fab" list="fabs"></div><div><label>Lote</label><input id="f_lote"></div></div><datalist id="fabs">${FAB.map(f=>`<option>${f}</option>`).join('')}</datalist>
+ <label>Unidade de saúde / clínica</label><input id="f_uni"><div class="row"><div><label>Profissional</label><input id="f_prof"></div><div><label>Registro (COREN/CRM)</label><input id="f_reg"></div></div></details>
+ <label>Anexar foto ou PDF</label><input id="f_files" type="file" accept="image/*,application/pdf" multiple><div id="pl"></div>
+ <button class="p" data-act="saveReg" style="width:100%;margin-top:14px">Salvar registro</button></div>`;
+ document.body.appendChild(o);
+ const set=(i,v)=>$('#'+i).value=v||'';set('f_vac',r.vac);upd(r.dose);set('f_vacO',r.vacO);set('f_data',r.data);set('f_fab',r.fab);set('f_lote',r.lote);set('f_uni',r.uni);set('f_prof',r.prof);set('f_reg',r.reg);
+ $('#f_vacO').style.display=r.vac==='outra'?'':'none';if(r.fab||r.lote||r.uni||r.prof||r.reg)$('#det').open=true;pl()}
+function upd(sel){const k=$('#f_vac').value;$('#f_dose').innerHTML=dosesFor(k).map(d=>`<option ${d===sel?'selected':''}>${esc(d)}</option>`).join('');$('#f_vacO').style.display=k==='outra'?'':'none'}
+function pl(){$('#pl').innerHTML=P.map((x,i)=>`<span class="att">${x.t.startsWith('image/')?`<img src="${x.d}" alt="">`:'PDF'} ${esc(x.n.slice(0,20))} <button class="d" data-act="rmf" data-i="${i}" style="padding:2px 8px">Remover</button></span>`).join('')}
+function shrink(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;
+ if(f.type==='application/pdf'){if(f.size>900000)return rej(new Error('PDF acima de 900 KB. Comprima o arquivo ou anexe como foto.'));fr.onload=()=>res({n:f.name,t:f.type,d:fr.result});return fr.readAsDataURL(f)}
+ const im=new Image();im.onerror=()=>rej(new Error('Imagem inválida.'));im.onload=()=>{const s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ c.toBlob(b=>{fr.onload=()=>res({n:f.name,t:'image/jpeg',d:fr.result,blob:b});fr.readAsDataURL(b)},'image/jpeg',.72)};im.src=URL.createObjectURL(f)})}
+const V=i=>$('#'+i).value.trim();
+// Sugestões locais (sem IA e sem servidor): reconhece vacina, dose, data, lote, fabricante, unidade e profissional no texto colado.
+const AL={bcg:['bcg'],hepb:['hepatite b','hep b'],penta:['penta','pentavalente','dtp+hib','dtp hib'],vip:['vip','polio inativada','poliomielite inativada','salk'],vop:['vop','polio oral','poliomielite oral','sabin','gotinha'],pneumo:['pneumo','pneumococica','prevenar','synflorix'],rota:['rota','rotavirus'],menc:['meningo c','meningococica c','men c'],menacwy:['acwy','meningococica acwy','meningo acwy'],fa:['febre amarela'],tv:['triplice viral','scr','sarampo'],tetra:['tetra viral','tetraviral','scrv'],dtp:['dtp'],hepa:['hepatite a','hep a'],var:['varicela','catapora'],hpv:['hpv'],dengue:['dengue','qdenga'],dt:['dt','dtpa','dupla adulto','dupla bacteriana'],flu:['influenza','gripe'],covid:['covid','comirnaty','coronavac']};
+const FABK=[['Bio-Manguinhos/Fiocruz',['manguinhos','fiocruz']],['Instituto Butantan',['butantan']],['GSK',['gsk','glaxo']],['Sanofi Pasteur',['sanofi']],['MSD',['msd','merck']],['Pfizer',['pfizer']],['Serum Institute of India',['serum']],['Takeda',['takeda']],['Moderna',['moderna']],['AstraZeneca/Fiocruz',['astrazeneca']],['Sinovac/Butantan',['sinovac']]];
+const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+function parse(txt){const o={},n=nz(txt),ws=n.split(/[^a-z0-9]+/);let best=0,m;
+ for(const[k,as]of Object.entries(AL))for(const a of as){const re=new RegExp('(^|[^a-z0-9])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)');let sc=0;
+  if(re.test(n))sc=a.length+1;else if(a.length>=6&&!a.includes(' '))for(const w of ws)if(w.length>=5&&lev(w,a)<=1){sc=a.length;break}
+  if(sc>best){best=sc;o.vac=k}}
+ if(m=n.match(/(\d)\s*[ªº°]?\s*reforco/))o.dose=m[1]+'º reforço';else if(/reforco/.test(n))o.dose='Reforço';
+ else if(/dose unica|\bunica\b/.test(n))o.dose='Dose única';
+ else if(m=n.match(/(\d)\s*[ªº°a]?\s*dose|dose\s*(\d)/))o.dose=(m[1]||m[2])+'ª dose';
+ else if(/ao nascer/.test(n))o.dose='Ao nascer';else if(/anual/.test(n))o.dose='Dose anual';
+ if(m=txt.match(/(?<!\d)(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})(?!\d)/)){let yy=+m[3];if(yy<100)yy+=yy<=30?2000:1900;const dt=new Date(yy,m[2]-1,m[1]);
+  if(dt.getMonth()==m[2]-1&&dt<=new Date())o.data=yy+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0')}
+ if(!o.data&&(m=txt.match(/(\d{4})-(\d{2})-(\d{2})/))&&new Date(m[0])<=new Date())o.data=m[0];
+ if(m=txt.match(/\b(?:lote|lt)\b\.?\s*[:\-]?\s*(?:n[º°o.]?\s*)?([A-Za-z0-9][A-Za-z0-9\-\/]{2,})/i))if(/\d/.test(m[1]))o.lote=m[1].toUpperCase();
+ if(m=txt.match(/\b(coren|crm|crf)\b[\s\-\/]*([A-Za-z]{2})?[\s\-\/]*(\d{3,8})/i))o.reg=m[1].toUpperCase()+(m[2]?'-'+m[2].toUpperCase():'')+' '+m[3];
+ for(const[f,ks]of FABK)if(ks.some(k=>n.includes(k))){o.fab=f;break}
+ if(m=txt.match(/\b(?:ubs|ama|upa|posto de sa[uú]de|cl[ií]nica|hospital|unidade b[aá]sica|centro de sa[uú]de)\b[^,;\n]{0,40}/i))o.uni=m[0].split(/\s+(?:lote|lt\b|coren|crm|enf|dra?\b)/i)[0].trim().replace(/[.\s]+$/,'');
+ if(m=txt.match(/(?:[Ee]nfermeir[oa]|[Ee]nf\.?|[Vv]acinador[a]?|[Dd]r[a]?\.?|[Tt][eé]cnic[oa])[:\s]+([A-ZÀ-Ú][a-zà-ú]+(?:\s+(?:d[aeo]s?\s+)?[A-ZÀ-Ú][a-zà-ú]+){0,3})/))o.prof=m[1];
+ return o}
+function ia(){const msg=$('#iamsg'),txt=V('f_txt');if(!txt){msg.textContent='Cole ou digite o texto da caderneta primeiro.';return}
+ const o=parse(txt),had=$('#f_vac').value;let n=0;
+ const put=(id,v)=>{const e=$('#'+id);if(v&&!e.value.trim()){e.value=v;e.classList.add('sug');n++}};
+ if(o.vac&&!had){$('#f_vac').value=o.vac;$('#f_vac').classList.add('sug');upd();n++}
+ if(o.dose){const d=$('#f_dose'),ops=[...d.options].map(x=>x.value),v=ops.includes(o.dose)?o.dose:(/reforço/.test(o.dose)&&ops.includes('Reforço')?'Reforço':null);if(v&&(!had||d.selectedIndex===0)){d.value=v;d.classList.add('sug');n++}}
+ put('f_data',o.data);put('f_fab',o.fab);put('f_lote',o.lote);put('f_uni',o.uni);put('f_prof',o.prof);put('f_reg',o.reg);
+ if(['f_fab','f_lote','f_uni','f_prof','f_reg'].some(i=>$('#'+i).value))$('#det').open=true;
+ msg.textContent=n?n+' campo(s) sugerido(s), em destaque. Confira antes de salvar.':'Nada reconhecido. O texto precisa ter o nome da vacina, a data ou o lote.'}
+
+function saveReg(){const id=$('#ov').dataset.id||('r'+Date.now().toString(36)),vac=V('f_vac'),data=V('f_data');
+ if(!vac||!data){toast('Informe a vacina e a data de aplicação.');return}
+ const r={id,vac,vacO:V('f_vacO'),dose:V('f_dose'),data,fab:V('f_fab'),lote:V('f_lote'),uni:V('f_uni'),prof:V('f_prof'),reg:V('f_reg')};
+ const i=S.regs.findIndex(x=>x.id===id);if(i>=0)S.regs[i]=r;else S.regs.push(r);save();
+ try{localStorage.setItem('cva_'+id,JSON.stringify(P.map(({n,t,d})=>({n,t,d}))))}catch(e){toast('Registro salvo, mas os anexos não couberam no armazenamento.')}
+ $('#ov').remove();render();toast('Registro salvo.')}
+// ---------- exportação
+function dl(filename,data){try{const T={html:'text/html',csv:'text/csv',json:'application/json'};const b=data instanceof Blob?data:new Blob([data],{type:(T[filename.split('.').pop()]||'text/plain')+';charset=utf-8'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('Arquivo pronto.')}catch(e){toast('Não foi possível salvar o arquivo.')}}
+const csvc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function acts(a,t){
+ if(a==='new')form();
+ if(a==='edit')form(S.regs.find(r=>r.id===t.dataset.id));
+ if(a==='reg')form({vac:t.dataset.k,dose:t.dataset.d});
+ if(a==='del'){if(delId===t.dataset.id){S.regs=S.regs.filter(r=>r.id!==delId);try{localStorage.removeItem('cva_'+delId)}catch(e){}delId=null;save();render()}else{delId=t.dataset.id;list();setTimeout(()=>{delId=null;if(tab==='cart')list()},4000)}}
+ if(a==='close')$('#ov').remove();
+ if(a==='ia')ia();if(a==='saveReg')saveReg();
+ if(a==='rmf'){P.splice(+t.dataset.i,1);pl()}
+ if(a==='open'){const x=getAtt(t.dataset.id)[+t.dataset.i];if(x.t.startsWith('image/')){const o=document.createElement('div');o.className='ov';o.style.alignItems='center';o.innerHTML=`<img src="${x.d}" alt="Anexo" style="max-width:94%;max-height:90%;border-radius:10px" data-act="lb">`;o.onclick=()=>o.remove();document.body.appendChild(o)}else{{const bin=atob(x.d.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);dl(x.n,new Blob([u],{type:'application/pdf'}))}}}
+ if(a==='exhtml')dl('relatorio-vacinacao.html','<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório de vacinação</title><style>body{font:14px system-ui;max-width:900px;margin:24px auto;padding:0 16px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}</style><body>'+repBody()+'</body></html>');
+ if(a==='excsv')dl('vacinas.csv','\ufeff'+['Data;Vacina;Dose;Fabricante;Lote;Unidade;Profissional;Registro'].concat(S.regs.sort((a,b)=>a.data.localeCompare(b.data)).map(r=>[fmt(r.data),vname(r),r.dose,r.fab,r.lote,r.uni,r.prof,r.reg].map(csvc).join(';'))).join('\n'));
+ if(a==='print')window.print();if(a==='exjson')dl('backup-carteira.json',JSON.stringify({...S,anexos:Object.fromEntries(S.regs.map(r=>[r.id,getAtt(r.id)]))}));
+ if(a==='wipe'){if(t.dataset.c){S={perfil:{nome:'',ano:'',nasc:'',cidade:'',uf:'',gen:''},regs:[]};try{localStorage.clear()}catch(e){}render()}else{t.dataset.c=1;t.textContent='Toque de novo para confirmar'}}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-tab],[data-cf]');if(!t)return;if(t.dataset.tab){tab=t.dataset.tab;render();window.scrollTo(0,0)}else if(t.dataset.cf){cf=t.dataset.cf;render()}else acts(t.dataset.act,t)});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.p){S.perfil[t.dataset.p]=t.value;if(t.dataset.p==='nasc'&&t.value){S.perfil.ano=t.value.slice(0,4);const a=document.querySelector('[data-p=ano]');if(a)a.value=S.perfil.ano}save()}
+ if(t.id==='fq'){flt.q=t.value;list()}if(t.id==='fx'){flt.x=t.checked;list()}
+ if(t.id==='f_vac'){upd()}if(t.classList&&t.classList.contains('sug'))t.classList.remove('sug')});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='fv'){flt.v=t.value;list()}if(t.id==='fa'){flt.a=t.value;list()}
+ if(t.id==='f_files'){for(const f of t.files){try{P.push(await shrink(f))}catch(x){toast(x.message||'Arquivo não aceito.')}}t.value='';pl()}});
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
